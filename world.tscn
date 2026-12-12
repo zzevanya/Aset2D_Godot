@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cvkgq5e825nm6"]
 
 [ext_resource type="Texture2D" uid="uid://gw4hdr5vcbrb" path="res://Latar_Background_v1(2).jpg" id="1_fj7yv"]
+[ext_resource type="PackedScene" uid="uid://b3fau7qx0vtcy" path="res://gulungan.tscn" id="2_aqk2v"]
 [ext_resource type="PackedScene" uid="uid://byx4ni8jtqxq3" path="res://roka.tscn" id="2_tlwt5"]
 
 [node name="Node2D" type="Node2D" unique_id=424132557]
@@ -8,6 +9,10 @@
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1353568096]
 texture = ExtResource("1_fj7yv")
 centered = false
+
+[node name="Gulungan" parent="." unique_id=2027269508 instance=ExtResource("2_aqk2v")]
+position = Vector2(2593, 3228)
+scale = Vector2(0.6, 0.6)
 
 [node name="roka" parent="." unique_id=1388118673 instance=ExtResource("2_tlwt5")]
 position = Vector2(1097, 3914)

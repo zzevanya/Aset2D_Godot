@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://b1cgpw07gkjpv"]
+
+[ext_resource type="Script" uid="uid://cn3m6j6bltk4s" path="res://popup_kuis.gd" id="1_qem5h"]
+
+[node name="PopupKuis" type="CanvasLayer" unique_id=2102585136]
+layer = 20
+script = ExtResource("1_qem5h")

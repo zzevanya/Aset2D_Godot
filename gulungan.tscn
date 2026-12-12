@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://b3fau7qx0vtcy"]
+
+[ext_resource type="Script" uid="uid://cg85m8yese5lx" path="res://gulungan.gd" id="1_eujhq"]
+[ext_resource type="Texture2D" uid="uid://cm0nfe7qd6sme" path="res://aset/Props_GulunganKertas_v3.png" id="2_61h8f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s7wsd"]
+atlas = ExtResource("2_61h8f")
+region = Rect2(87, 108, 504, 165)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_s7wsd"]
+radius = 55.0
+
+[node name="Gulungan" type="Area2D" unique_id=1122487556]
+script = ExtResource("1_eujhq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1490466925]
+texture_filter = 2
+texture = SubResource("AtlasTexture_s7wsd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1454364904]
+shape = SubResource("CircleShape2D_s7wsd")
