@@ -1,32 +1,92 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://df6jnutovgkpj"]
+
+[ext_resource type="Script" uid="uid://dyesfx1tprgg6" path="res://main_menu.gd" id="1_dy7ct"]
+[ext_resource type="Texture2D" uid="uid://b6kiyagndqcrp" path="res://menu/assets/background.jpg" id="2_0o4t1"]
+[ext_resource type="Texture2D" uid="uid://b4bkjwn5mn2lw" path="res://menu/assets/maskot.png" id="3_0k4wn"]
+[ext_resource type="Texture2D" uid="uid://b67irajmroydl" path="res://menu/assets/logo.png" id="4_j5v2v"]
+[ext_resource type="Texture2D" uid="uid://di6fs8g8gt0sa" path="res://menu/assets/tiang_papan.png" id="5_iotk1"]
+[ext_resource type="Texture2D" uid="uid://cgexo2vns1boo" path="res://menu/assets/btn_mulai.png" id="6_w44g7"]
+[ext_resource type="Texture2D" uid="uid://b4tixp4uxoiwa" path="res://menu/assets/btn_petunjuk.png" id="7_cm266"]
+[ext_resource type="Texture2D" uid="uid://b13h3xi4vrgnl" path="res://menu/assets/btn_pengaturan.png" id="8_g8g3n"]
+[ext_resource type="Texture2D" uid="uid://cleh3icxgf7dt" path="res://menu/assets/btn_keluar.png" id="9_8u0te"]
 
 [node name="root" type="Control" unique_id=1201836930]
 layout_mode = 3
 anchors_preset = 0
+script = ExtResource("1_dy7ct")
 
 [node name="Background" type="TextureRect" parent="." unique_id=1582813761]
 layout_mode = 0
+offset_right = 1168.1666
+offset_bottom = 652.0
+texture = ExtResource("2_0o4t1")
+expand_mode = 1
 
 [node name="Maskot" type="TextureRect" parent="." unique_id=1872068243]
 layout_mode = 0
+offset_left = 507.0
+offset_top = 205.0
+offset_right = 1178.8748
+offset_bottom = 580.0
+texture = ExtResource("3_0k4wn")
+expand_mode = 1
 
 [node name="Logo" type="TextureRect" parent="." unique_id=689199268]
 layout_mode = 0
+offset_left = 354.0
+offset_top = 48.0
+offset_right = 800.27747
+offset_bottom = 194.0
+texture = ExtResource("4_j5v2v")
+expand_mode = 1
 
 [node name="Papan" type="Control" parent="." unique_id=47605761]
 anchors_preset = 0
 
 [node name="TiangPapan" type="TextureRect" parent="Papan" unique_id=668535307]
 layout_mode = 0
+offset_left = 189.0
+offset_top = 260.0
+offset_right = 554.0
+offset_bottom = 625.0
+texture = ExtResource("5_iotk1")
 
 [node name="BtnMulai" type="TextureButton" parent="Papan" unique_id=1354653547]
 layout_mode = 0
+offset_left = 268.0
+offset_top = 217.0
+offset_right = 488.1156
+offset_bottom = 387.0
+texture_normal = ExtResource("6_w44g7")
+ignore_texture_size = true
+stretch_mode = 5
 
 [node name="BtnPetunjuk" type="TextureButton" parent="Papan" unique_id=1793943326]
 layout_mode = 0
+offset_left = 169.0
+offset_top = 381.0
+offset_right = 359.5
+offset_bottom = 444.0
+texture_normal = ExtResource("7_cm266")
+ignore_texture_size = true
+stretch_mode = 5
 
 [node name="BtnPengaturan" type="TextureButton" parent="Papan" unique_id=367573882]
 layout_mode = 0
+offset_left = 392.0
+offset_top = 420.0
+offset_right = 593.6
+offset_bottom = 483.0
+texture_normal = ExtResource("8_g8g3n")
+ignore_texture_size = true
+stretch_mode = 5
 
 [node name="BtnKeluar" type="TextureButton" parent="Papan" unique_id=25579373]
 layout_mode = 0
+offset_left = 295.0
+offset_top = 498.0
+offset_right = 463.0
+offset_bottom = 578.0
+texture_normal = ExtResource("9_8u0te")
+ignore_texture_size = true
+stretch_mode = 5
