@@ -53,6 +53,7 @@ var _timer: Control
 
 func mulai(pertanyaan: String, pilihan: Array[String], indeks_benar: int,
 		harus_benar: bool, posisi_awal: Vector2, lebar_awal: float) -> void:
+	add_to_group("popup_kuis")  # dipakai hud.gd untuk menyembunyikan tombol pause
 	_indeks_benar = indeks_benar
 	_harus_benar = harus_benar
 

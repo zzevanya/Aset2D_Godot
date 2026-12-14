@@ -76,20 +76,20 @@ vertical_alignment = 1
 
 [node name="TombolHome" type="Button" parent="PapanNilai" unique_id=693928572]
 layout_mode = 0
-offset_left = 169.0
-offset_top = 376.0
-offset_right = 221.0
-offset_bottom = 428.0
+offset_left = 188.0
+offset_top = 352.0
+offset_right = 240.0
+offset_bottom = 404.0
 focus_mode = 0
 mouse_default_cursor_shape = 2
 flat = true
 
 [node name="TombolRestart" type="Button" parent="PapanNilai" unique_id=1056782663]
 layout_mode = 0
-offset_left = 232.0
-offset_top = 376.0
-offset_right = 284.0
-offset_bottom = 428.0
+offset_left = 264.0
+offset_top = 353.0
+offset_right = 316.0
+offset_bottom = 405.0
 focus_mode = 0
 mouse_default_cursor_shape = 2
 flat = true

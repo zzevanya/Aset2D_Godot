@@ -39,6 +39,8 @@ func _ready() -> void:
 
 	tombol_home.pressed.connect(_on_home)
 	tombol_restart.pressed.connect(_on_restart)
+	_beri_efek(tombol_home)
+	_beri_efek(tombol_restart)
 
 	# Dijalankan langsung dengan F6 -> tampilkan nilai contoh
 	if get_tree().current_scene == self:
@@ -122,6 +124,32 @@ func _mainkan_roka(nama: StringName) -> void:
 
 
 # ---------------- Tombol ----------------
+
+## Ikon tombol sudah tergambar di papan, jadi efeknya berupa sorot bulat yang memudar halus.
+func _beri_efek(tombol: Button) -> void:
+	tombol.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	for nama in ["normal", "hover", "pressed", "focus"]:
+		tombol.add_theme_stylebox_override(nama, StyleBoxEmpty.new())
+
+	var gaya := StyleBoxFlat.new()
+	gaya.bg_color = Color.WHITE
+	gaya.set_corner_radius_all(int(tombol.size.x / 2.0))
+	var sorot := Panel.new()
+	sorot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sorot.add_theme_stylebox_override("panel", gaya)
+	sorot.modulate.a = 0.0
+	tombol.add_child(sorot)
+	sorot.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+	tombol.mouse_entered.connect(_ubah_sorot.bind(sorot, Color(1, 1, 1, 0.25)))
+	tombol.mouse_exited.connect(_ubah_sorot.bind(sorot, Color(1, 1, 1, 0.0)))
+	tombol.button_down.connect(_ubah_sorot.bind(sorot, Color(0, 0, 0, 0.3)))
+	tombol.button_up.connect(_ubah_sorot.bind(sorot, Color(1, 1, 1, 0.25)))
+
+
+func _ubah_sorot(sorot: Panel, warna: Color) -> void:
+	sorot.create_tween().tween_property(sorot, "modulate", warna, 0.12)
+
 
 func _on_home() -> void:
 	if not ResourceLoader.exists(SCENE_MENU):

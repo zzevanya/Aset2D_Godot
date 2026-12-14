@@ -24,3 +24,14 @@ layout_mode = 2
 [node name="LabelKoin" type="Label" parent="Koin"]
 layout_mode = 2
 text = "0"
+
+[node name="TombolPause" type="TextureButton" parent="."]
+process_mode = 3
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 80.0
+offset_bottom = 80.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+ignore_texture_size = true
+stretch_mode = 5
