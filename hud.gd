@@ -5,12 +5,14 @@ const TEX_KOIN := "res://aset/Props_KoinKuno_v2.png"
 const TINGGI_IKON := 48.0
 const MARGIN := 16
 const JARAK := 8.0
+## Lebar minimum angka koin (muat ±3 digit) supaya ikon tidak bergeser saat digit bertambah.
+const LEBAR_LABEL_KOIN := 72.0
 
 @onready var kotak: HBoxContainer = $Nyawa
 @onready var slot: Array[TextureRect] = [$Nyawa/Nyawa1, $Nyawa/Nyawa2, $Nyawa/Nyawa3]
 @onready var kotak_koin: HBoxContainer = $Koin
-@onready var label_koin: Label = $Koin/LabelKoin
 @onready var ikon_koin: TextureRect = $Koin/IkonKoin
+@onready var label_koin: Label = $Koin/LabelKoin
 
 var _koin_tampil := 0
 var _tween_koin: Tween
@@ -50,8 +52,9 @@ func _perbarui(sisa: int) -> void:
 
 # ---------------- Koin ----------------
 
-## Penghitung koin ditaruh di kanan atas, tepat di bawah deretan nyawa.
-## Urutannya "angka + ikon" supaya ikon koin tidak bergeser saat angkanya bertambah digit.
+## Penghitung koin ditaruh di atas-tengah layar, sebaris dengan deretan nyawa di kanan atas.
+## Urutannya "[ikon] angka". Label diberi lebar minimum supaya ikon tidak bergeser
+## saat angkanya bertambah digit.
 func _siapkan_koin() -> void:
 	var tex := UIUtil.potong(UIUtil.muat(TEX_KOIN))
 	if ikon_koin.texture == null:
@@ -65,8 +68,8 @@ func _siapkan_koin() -> void:
 	ikon_koin.custom_minimum_size = Vector2(TINGGI_IKON * rasio, TINGGI_IKON)
 	ikon_koin.pivot_offset = ikon_koin.custom_minimum_size / 2.0  # supaya "punch" dari tengah
 
-	label_koin.custom_minimum_size = Vector2(0.0, TINGGI_IKON)
-	label_koin.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	label_koin.custom_minimum_size = Vector2(LEBAR_LABEL_KOIN, TINGGI_IKON)
+	label_koin.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	label_koin.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	label_koin.add_theme_font_size_override("font_size", 32)
 	label_koin.add_theme_color_override("font_color", Color(1.0, 0.95, 0.8))
@@ -74,10 +77,8 @@ func _siapkan_koin() -> void:
 	label_koin.add_theme_constant_override("outline_size", 8)
 
 	kotak_koin.add_theme_constant_override("separation", 8)
-	kotak_koin.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, MARGIN)
-	# Turunkan satu baris di bawah nyawa
-	kotak_koin.offset_top += TINGGI_IKON + JARAK
-	kotak_koin.offset_bottom += TINGGI_IKON + JARAK
+	# Atas-tengah, margin atas sama dengan deretan nyawa (MARGIN) sehingga sejajar horizontal.
+	kotak_koin.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP, Control.PRESET_MODE_MINSIZE, MARGIN)
 
 
 ## Pusat ikon koin di layar. Dipakai efek_koin.gd sebagai tujuan terbang.
