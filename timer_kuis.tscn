@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bguria5qdbld"]
+
+[ext_resource type="Script" uid="uid://cepu4tlvpwyhe" path="res://timer_kuis.gd" id="1_yk26f"]
+
+[node name="root" type="Control" unique_id=1999025867]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_yk26f")
+
+[node name="Papan" type="TextureRect" parent="." unique_id=1110897188]
+layout_mode = 0
+
+[node name="LblWaktu" type="Label" parent="Papan" unique_id=1866478341]
+layout_mode = 0
+text = "02:00"

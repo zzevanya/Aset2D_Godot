@@ -9,7 +9,7 @@ const TEX_POPUP: PackedScene = preload("res://popup_kuis.tscn")
 @export var pilihan: Array[String] = ["Harimau", "Singa", "Gajah", "Kuda"]
 ## Nomor jawaban benar, mulai dari 0 (0 = pilihan pertama).
 @export_range(0, 9) var indeks_benar: int = 1
-## true = harus menjawab benar dulu (boleh coba lagi). false = jawaban pertama final.
+## Tidak dipakai lagi: sekarang jawaban pertama selalu final, dan salah mengurangi nyawa.
 @export var harus_benar: bool = true
 
 @export_group("Tampilan di Peta")
@@ -22,6 +22,8 @@ var _roka: Node = null
 
 
 func _ready() -> void:
+	add_to_group("gulungan")
+
 	var skala: float = lebar_di_peta / float(gambar.texture.get_width())
 	gambar.scale = Vector2(skala, skala)
 	body_entered.connect(_on_body_entered)
@@ -53,10 +55,19 @@ func _mulai_kuis() -> void:
 	var popup: Node = TEX_POPUP.instantiate()
 	get_tree().current_scene.add_child(popup)
 	popup.selesai.connect(_on_kuis_selesai)
-	popup.mulai(pertanyaan, pilihan, indeks_benar, harus_benar, xf.origin, lebar_layar)
+	popup.mulai(pertanyaan, pilihan, indeks_benar, false, xf.origin, lebar_layar)
 
 
 func _on_kuis_selesai(benar: bool) -> void:
 	_roka.bisa_bergerak = true
 	kuis_selesai.emit(benar)
-	queue_free()
+
+	if not benar:
+		# Salah / waktu habis: gulungan muncul lagi, bisa dicoba ulang
+		gambar.visible = true
+		sudah_dipakai = false
+
+	GameState.catat_jawaban(benar)
+
+	if benar:
+		queue_free()

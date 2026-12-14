@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://djdmafo5jsama"]
+
+[ext_resource type="Script" uid="uid://cks4bstg8trdq" path="res://popup_skor.gd" id="1_ug1dd"]
+
+[node name="root" type="CanvasLayer" unique_id=1475277827]
+script = ExtResource("1_ug1dd")
+
+[node name="Redup" type="ColorRect" parent="." unique_id=1482666748]
+
+[node name="Papan" type="TextureRect" parent="." unique_id=986528926]
+
+[node name="Bintang" type="HBoxContainer" parent="Papan" unique_id=955668825]
+layout_mode = 0
+
+[node name="Bintang1" type="TextureRect" parent="Papan/Bintang" unique_id=776817336]
+layout_mode = 2
+
+[node name="Bintang2" type="TextureRect" parent="Papan/Bintang" unique_id=1299869987]
+layout_mode = 2
+
+[node name="Bintang3" type="TextureRect" parent="Papan/Bintang" unique_id=1201627371]
+layout_mode = 2
+
+[node name="LblJudul" type="Label" parent="Papan" unique_id=423082190]
+layout_mode = 0
+text = "NILAI"
+
+[node name="LblNilai" type="Label" parent="Papan" unique_id=537481170]
+layout_mode = 0
+text = "100"
+
+[node name="BtnMenu" type="TextureButton" parent="Papan" unique_id=1623420181]
+layout_mode = 0
+
+[node name="BtnUlang" type="TextureButton" parent="Papan" unique_id=1174832851]
+layout_mode = 0
+
+[node name="BtnLanjut" type="TextureButton" parent="Papan" unique_id=1186540879]
+layout_mode = 0

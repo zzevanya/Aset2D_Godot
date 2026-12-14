@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dafabvj7oiefa"]
+
+[ext_resource type="Script" uid="uid://bwyqie2d3sjlq" path="res://hud.gd" id="1_37p78"]
+
+[node name="root" type="CanvasLayer" unique_id=1524911470]
+script = ExtResource("1_37p78")
+
+[node name="Nyawa" type="HBoxContainer" parent="." unique_id=389355553]
+
+[node name="Nyawa1" type="TextureRect" parent="Nyawa" unique_id=1733690705]
+layout_mode = 2
+
+[node name="Nyawa2" type="TextureRect" parent="Nyawa" unique_id=1582564095]
+layout_mode = 2
+
+[node name="Nyawa3" type="TextureRect" parent="Nyawa" unique_id=570187148]
+layout_mode = 2

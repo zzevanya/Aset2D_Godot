@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[node name="root" type="Control" unique_id=1201836930]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="Background" type="TextureRect" parent="." unique_id=1582813761]
+layout_mode = 0
+
+[node name="Maskot" type="TextureRect" parent="." unique_id=1872068243]
+layout_mode = 0
+
+[node name="Logo" type="TextureRect" parent="." unique_id=689199268]
+layout_mode = 0
+
+[node name="Papan" type="Control" parent="." unique_id=47605761]
+anchors_preset = 0
+
+[node name="TiangPapan" type="TextureRect" parent="Papan" unique_id=668535307]
+layout_mode = 0
+
+[node name="BtnMulai" type="TextureButton" parent="Papan" unique_id=1354653547]
+layout_mode = 0
+
+[node name="BtnPetunjuk" type="TextureButton" parent="Papan" unique_id=1793943326]
+layout_mode = 0
+
+[node name="BtnPengaturan" type="TextureButton" parent="Papan" unique_id=367573882]
+layout_mode = 0
+
+[node name="BtnKeluar" type="TextureButton" parent="Papan" unique_id=25579373]
+layout_mode = 0

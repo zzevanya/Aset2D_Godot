@@ -4,6 +4,7 @@ signal selesai(benar: bool)
 
 const TEX_POPUP: Texture2D = preload("res://aset/Props_PopUp_Kuis_VarianA.png")
 const TEX_GULUNGAN: Texture2D = preload("res://aset/Props_GulunganKertas_v3.png")
+const TIMER_SCENE: PackedScene = preload("res://timer_kuis.tscn")
 
 # Letak tiap bagian di dalam PNG (x, y, lebar, tinggi)
 const AREA_BATANG_ATAS := Rect2(214, 28, 248, 29)
@@ -46,6 +47,7 @@ var _isi: MarginContainer
 var _label_soal: Label
 var _label_info: Label
 var _tombol: Array[Button] = []
+var _timer: Control
 
 
 func mulai(pertanyaan: String, pilihan: Array[String], indeks_benar: int,
@@ -107,6 +109,11 @@ func _bangun_ui(pertanyaan: String, pilihan: Array[String]) -> void:
 	_batang_atas.modulate.a = 0.0
 	_batang_bawah.modulate.a = 0.0
 	_isi.modulate.a = 0.0
+	_timer = TIMER_SCENE.instantiate()
+	add_child(_timer)
+	_timer.position = Vector2(16, 0)
+	_timer.visible = false
+	_timer.waktu_habis.connect(_on_waktu_habis)
 
 
 func _bangun_isi(pertanyaan: String, pilihan: Array[String]) -> void:
@@ -257,11 +264,14 @@ func _animasi_buka(posisi_awal: Vector2, lebar_awal: float) -> void:
 	await t4.finished
 
 	_sibuk = false
+	_timer.visible = true
+	_timer.mulai(GameState.WAKTU_KUIS)
 	_fokus_ke_tombol_pertama()
 
 
 func _animasi_tutup(benar: bool) -> void:
 	_sibuk = true
+	_timer.visible = false
 
 	# 1) Teks memudar
 	var t1: Tween = create_tween()
@@ -314,28 +324,29 @@ func _getar() -> void:
 func _on_jawab(indeks: int) -> void:
 	if _sibuk:
 		return
+	_sibuk = true
+	_timer.berhenti()
+	_kunci_semua_tombol()
 
 	if indeks == _indeks_benar:
-		_sibuk = true
 		_gaya_tombol(_tombol[indeks], WARNA_BENAR)
-		_kunci_semua_tombol()
 		_label_info.text = "Benar! Hebat!"
 		_tutup_setelah_jeda(true)
-		return
-
-	# Jawaban salah
-	_gaya_tombol(_tombol[indeks], WARNA_SALAH)
-	_tombol[indeks].disabled = true
-	if _harus_benar:
-		_label_info.text = "Belum tepat, coba lagi ya!"
-		_getar()
-		_fokus_ke_tombol_pertama()
 	else:
-		_sibuk = true
-		_gaya_tombol(_tombol[_indeks_benar], WARNA_BENAR)
-		_kunci_semua_tombol()
-		_label_info.text = "Jawaban yang benar: %s" % char(65 + _indeks_benar)
+		_gaya_tombol(_tombol[indeks], WARNA_SALAH)
+		_label_info.text = "Jawaban salah! Nyawa berkurang."
+		_getar()
 		_tutup_setelah_jeda(false)
+
+
+func _on_waktu_habis() -> void:
+	if _sibuk:
+		return
+	_sibuk = true
+	_kunci_semua_tombol()
+	_label_info.text = "Waktu habis! Nyawa berkurang."
+	_getar()
+	_tutup_setelah_jeda(false)
 
 
 func _kunci_semua_tombol() -> void:
