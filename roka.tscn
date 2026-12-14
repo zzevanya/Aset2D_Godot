@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cnkcwysfnog5r" path="res://SpriteSheet_Roka_TampakSampingKanan_Idle.png" id="3_63ykw"]
 [ext_resource type="Texture2D" uid="uid://belmgf5mdobmt" path="res://SpriteSheet_Roka_TampakSampingKiri_Idle.png" id="4_66qnt"]
 [ext_resource type="Texture2D" uid="uid://dqf3lfh5dr76h" path="res://roka_walk_belakang.png" id="6_8n686"]
+[ext_resource type="Texture2D" uid="uid://c70lpownqgl10" path="res://aset/SpriteSheet_Roka_3_4_Semua.png" id="6_63ykw"]
 [ext_resource type="Texture2D" uid="uid://t4g6q1g2ug7i" path="res://roka_walk_depan.png" id="7_8n686"]
 [ext_resource type="Texture2D" uid="uid://7bv5qw181mk6" path="res://SpriteSheet_Roka_TampakSampingKanan_Walk.png" id="7_ckmib"]
 [ext_resource type="Texture2D" uid="uid://ctceximkhn8cc" path="res://SpriteSheet_Roka_TampakSampingKiri_Walk.png" id="8_j0uwg"]
@@ -105,6 +106,54 @@ region = Rect2(512, 0, 128, 128)
 [sub_resource type="AtlasTexture" id="AtlasTexture_cl7y2"]
 atlas = ExtResource("4_66qnt")
 region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w6id1"]
+atlas = ExtResource("6_63ykw")
+region = Rect2(0, 0, 672, 768)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s435l"]
+atlas = ExtResource("6_63ykw")
+region = Rect2(672, 0, 672, 768)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pnc4t"]
+atlas = ExtResource("6_63ykw")
+region = Rect2(1344, 0, 672, 768)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7dh0m"]
+atlas = ExtResource("6_63ykw")
+region = Rect2(2016, 0, 672, 768)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tc6jf"]
+atlas = ExtResource("6_63ykw")
+region = Rect2(0, 1536, 672, 768)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g3ppm"]
+atlas = ExtResource("6_63ykw")
+region = Rect2(672, 1536, 672, 768)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yuyg8"]
+atlas = ExtResource("6_63ykw")
+region = Rect2(1344, 1536, 672, 768)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aidfo"]
+atlas = ExtResource("6_63ykw")
+region = Rect2(2016, 1536, 672, 768)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aguvl"]
+atlas = ExtResource("6_63ykw")
+region = Rect2(0, 768, 672, 768)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_48lvw"]
+atlas = ExtResource("6_63ykw")
+region = Rect2(672, 768, 672, 768)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kpmfn"]
+atlas = ExtResource("6_63ykw")
+region = Rect2(1344, 768, 672, 768)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1gnox"]
+atlas = ExtResource("6_63ykw")
+region = Rect2(2016, 768, 672, 768)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nes8o"]
 atlas = ExtResource("6_8n686")
@@ -400,6 +449,57 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_w6id1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s435l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pnc4t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7dh0m")
+}],
+"loop": 1,
+"name": &"nilai_biasa",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tc6jf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g3ppm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yuyg8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aidfo")
+}],
+"loop": 1,
+"name": &"nilai_sedih",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aguvl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_48lvw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kpmfn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1gnox")
+}],
+"loop": 1,
+"name": &"nilai_senang",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_nes8o")
 }, {
 "duration": 1.0,
@@ -568,11 +668,12 @@ size = Vector2(42, 26)
 
 [node name="roka" type="CharacterBody2D" unique_id=1388118673]
 position = Vector2(576, 324)
+motion_mode = 1
 script = ExtResource("1_8n686")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1711423472]
 sprite_frames = SubResource("SpriteFrames_4kxuq")
-animation = &"walk_depan"
+animation = &"nilai_senang"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1329502090]
 position = Vector2(0, 34)

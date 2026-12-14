@@ -5,6 +5,12 @@
 [ext_resource type="PackedScene" uid="uid://b3fau7qx0vtcy" path="res://gulungan.tscn" id="2_aqk2v"]
 [ext_resource type="PackedScene" uid="uid://byx4ni8jtqxq3" path="res://roka.tscn" id="2_tlwt5"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_batas_h"]
+size = Vector2(8592, 200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_batas_v"]
+size = Vector2(200, 4468)
+
 [node name="Node2D" type="Node2D" unique_id=424132557]
 script = ExtResource("1_aqk2v")
 
@@ -16,7 +22,51 @@ centered = false
 position = Vector2(2593, 3228)
 scale = Vector2(0.6, 0.6)
 
+[node name="Gulungan2" parent="." instance=ExtResource("2_aqk2v")]
+position = Vector2(1396, 3777)
+scale = Vector2(0.6, 0.6)
+pertanyaan = "Cerita rakyat Malin Kundang berasal dari provinsi mana?"
+pilihan = Array[String](["Sumatera Barat", "Jawa Barat", "Kalimantan Selatan", "Sulawesi Selatan"])
+indeks_benar = 0
+
+[node name="Gulungan3" parent="." instance=ExtResource("2_aqk2v")]
+position = Vector2(1696, 3640)
+scale = Vector2(0.6, 0.6)
+pertanyaan = "Siapakah tokoh dalam cerita rakyat yang menciptakan Candi Prambanan dalam semalam?"
+pilihan = Array[String](["Sangkuriang", "Bandung Bondowoso", "Si Pitung", "Jaka Tarub"])
+indeks_benar = 1
+
+[node name="Gulungan4" parent="." instance=ExtResource("2_aqk2v")]
+position = Vector2(1996, 3503)
+scale = Vector2(0.6, 0.6)
+pertanyaan = "Apa nama rumah adat tradisional yang berasal dari daerah Toraja?"
+pilihan = Array[String](["Rumah Gadang", "Honai", "Tongkonan", "Joglo"])
+indeks_benar = 2
+
+[node name="Gulungan5" parent="." instance=ExtResource("2_aqk2v")]
+position = Vector2(2295, 3366)
+scale = Vector2(0.6, 0.6)
+pertanyaan = "Pulau manakah yang merupakan pulau terbesar di Indonesia?"
+pilihan = Array[String](["Jawa", "Sumatera", "Sulawesi", "Kalimantan"])
+indeks_benar = 3
+
 [node name="roka" parent="." unique_id=1388118673 instance=ExtResource("2_tlwt5")]
 position = Vector2(1097, 3914)
 
 [node name="Batas Peta" type="StaticBody2D" parent="." unique_id=918443601]
+
+[node name="Atas" type="CollisionShape2D" parent="Batas Peta"]
+position = Vector2(4096, -100)
+shape = SubResource("RectangleShape2D_batas_h")
+
+[node name="Bawah" type="CollisionShape2D" parent="Batas Peta"]
+position = Vector2(4096, 4568)
+shape = SubResource("RectangleShape2D_batas_h")
+
+[node name="Kiri" type="CollisionShape2D" parent="Batas Peta"]
+position = Vector2(-100, 2234)
+shape = SubResource("RectangleShape2D_batas_v")
+
+[node name="Kanan" type="CollisionShape2D" parent="Batas Peta"]
+position = Vector2(8292, 2234)
+shape = SubResource("RectangleShape2D_batas_v")

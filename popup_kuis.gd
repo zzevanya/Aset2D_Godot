@@ -5,6 +5,7 @@ signal selesai(benar: bool)
 const TEX_POPUP: Texture2D = preload("res://aset/Props_PopUp_Kuis_VarianA.png")
 const TEX_GULUNGAN: Texture2D = preload("res://aset/Props_GulunganKertas_v3.png")
 const TIMER_SCENE: PackedScene = preload("res://timer_kuis.tscn")
+const EFEK_KOIN: GDScript = preload("res://efek_koin.gd")
 
 # Letak tiap bagian di dalam PNG (x, y, lebar, tinggi)
 const AREA_BATANG_ATAS := Rect2(214, 28, 248, 29)
@@ -150,7 +151,7 @@ func _bangun_isi(pertanyaan: String, pilihan: Array[String]) -> void:
 		tombol.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		tombol.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		tombol.custom_minimum_size = Vector2(0.0, 15.0 * _skala)
-		tombol.focus_mode = Control.FOCUS_ALL
+		tombol.focus_mode = Control.FOCUS_NONE
 		tombol.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		tombol.add_theme_font_size_override("font_size", ukuran_tombol)
 		_gaya_tombol(tombol, WARNA_TOMBOL)
@@ -202,12 +203,8 @@ func _gaya_tombol(tombol: Button, warna: Color) -> void:
 	tombol.add_theme_stylebox_override("pressed", _buat_style(warna.darkened(0.12)))
 	tombol.add_theme_stylebox_override("disabled", _buat_style(warna))
 
-	var fokus := StyleBoxFlat.new()
-	fokus.draw_center = false
-	fokus.border_color = WARNA_FOKUS
-	fokus.set_border_width_all(maxi(3, int(1.5 * _skala)))
-	fokus.set_corner_radius_all(int(2.0 * _skala))
-	tombol.add_theme_stylebox_override("focus", fokus)
+	# Tanpa garis fokus, supaya keempat pilihan tampil seragam
+	tombol.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 
 	for nama in ["font_color", "font_hover_color", "font_pressed_color",
 			"font_focus_color", "font_disabled_color"]:
@@ -266,12 +263,15 @@ func _animasi_buka(posisi_awal: Vector2, lebar_awal: float) -> void:
 	_sibuk = false
 	_timer.visible = true
 	_timer.mulai(GameState.WAKTU_KUIS)
-	_fokus_ke_tombol_pertama()
 
 
 func _animasi_tutup(benar: bool) -> void:
 	_sibuk = true
 	_timer.visible = false
+
+	# Jawaban benar -> koin muncul di tengah lalu terbang ke HUD
+	if benar:
+		_lempar_koin()
 
 	# 1) Teks memudar
 	var t1: Tween = create_tween()
@@ -354,13 +354,13 @@ func _kunci_semua_tombol() -> void:
 		tombol.disabled = true
 
 
-func _fokus_ke_tombol_pertama() -> void:
-	for tombol in _tombol:
-		if not tombol.disabled:
-			tombol.grab_focus()
-			return
-
-
 func _tutup_setelah_jeda(benar: bool) -> void:
 	await get_tree().create_timer(1.1).timeout
 	_animasi_tutup(benar)
+
+
+## Efek koin dibuat di luar popup (di scene utama) karena popup lebih dulu hilang.
+func _lempar_koin() -> void:
+	var efek: CanvasLayer = EFEK_KOIN.new()
+	get_tree().current_scene.add_child(efek)
+	efek.mulai(_pusat)

@@ -62,12 +62,8 @@ func _on_kuis_selesai(benar: bool) -> void:
 	_roka.bisa_bergerak = true
 	kuis_selesai.emit(benar)
 
-	if not benar:
-		# Salah / waktu habis: gulungan muncul lagi, bisa dicoba ulang
-		gambar.visible = true
-		sudah_dipakai = false
-
+	# Benar ATAU salah (termasuk waktu habis): gulungan selalu hilang dari peta
+	# dan tetap terhitung sebagai progres yang selesai.
+	sudah_dipakai = true
 	GameState.catat_jawaban(benar)
-
-	if benar:
-		queue_free()
+	queue_free()

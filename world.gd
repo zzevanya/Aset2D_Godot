@@ -1,21 +1,22 @@
 extends Node2D
 
 const HUD := preload("res://hud.tscn")
-const POPUP_SKOR := preload("res://popup_skor.tscn")
-
-var _skor: CanvasLayer
+const HASIL_AKHIR := preload("res://hasil_akhir.tscn")
 
 func _ready() -> void:
 	add_child(HUD.instantiate())
-	_skor = POPUP_SKOR.instantiate()
-	add_child(_skor)
 
 	GameState.mulai_level(get_tree().get_nodes_in_group("gulungan").size())
-	GameState.semua_benar.connect(_on_semua_benar)
-	GameState.nyawa_habis.connect(_on_nyawa_habis)
+	GameState.semua_selesai.connect(_tampilkan_hasil_akhir)
+	GameState.nyawa_habis.connect(_tampilkan_hasil_akhir)
 
-func _on_semua_benar() -> void:
-	_skor.tampil(true, GameState.hitung_nilai(), GameState.hitung_bintang())
+func _tampilkan_hasil_akhir() -> void:
+	# Dibungkus CanvasLayer supaya layar menempel di layar (tidak ikut kamera)
+	var lapisan := CanvasLayer.new()
+	lapisan.layer = 20
+	lapisan.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(lapisan)
 
-func _on_nyawa_habis() -> void:
-	_skor.tampil(false, 0, 0)
+	var layar: Control = HASIL_AKHIR.instantiate()
+	lapisan.add_child(layar)
+	layar.tampil(GameState.hitung_nilai(), GameState.hitung_bintang())

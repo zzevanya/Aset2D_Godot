@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://brkfqdaf1avpb"]
+
+[ext_resource type="Texture2D" uid="uid://i4guugui31xj" path="res://aset/papan_nilai_transparan.png" id="1_jo8fc"]
+[ext_resource type="Texture2D" uid="uid://dqpwbwc6r1o4o" path="res://aset/UI_Badge_SkorBintang.png" id="2_n4t64"]
+[ext_resource type="Script" uid="uid://0obabnjbq8ws" path="res://hasil_akhir.gd" id="3_hasil"]
+
+[node name="HasilAkhir" type="Control" unique_id=1341366475]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_hasil")
+
+[node name="LatarGelap" type="ColorRect" parent="." unique_id=1708182462]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.54901963)
+
+[node name="PapanNilai" type="TextureRect" parent="." unique_id=2111857272]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 59.0
+offset_right = 625.0
+offset_bottom = 550.0
+texture = ExtResource("1_jo8fc")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Bintang1" type="TextureRect" parent="PapanNilai" unique_id=1793007291]
+layout_mode = 0
+offset_left = 92.0
+offset_top = 73.0
+offset_right = 284.0
+offset_bottom = 265.0
+texture = ExtResource("2_n4t64")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Bintang2" type="TextureRect" parent="PapanNilai" unique_id=1895394419]
+layout_mode = 0
+offset_left = 168.0
+offset_top = 73.0
+offset_right = 360.0
+offset_bottom = 265.0
+texture = ExtResource("2_n4t64")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Bintang3" type="TextureRect" parent="PapanNilai" unique_id=210922156]
+layout_mode = 0
+offset_left = 244.0
+offset_top = 73.0
+offset_right = 436.0
+offset_bottom = 265.0
+texture = ExtResource("2_n4t64")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LabelNilai" type="Label" parent="PapanNilai" unique_id=1427860092]
+layout_mode = 0
+offset_left = 162.0
+offset_top = 240.0
+offset_right = 362.0
+offset_bottom = 328.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 64
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TombolHome" type="Button" parent="PapanNilai" unique_id=693928572]
+layout_mode = 0
+offset_left = 169.0
+offset_top = 376.0
+offset_right = 221.0
+offset_bottom = 428.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="TombolRestart" type="Button" parent="PapanNilai" unique_id=1056782663]
+layout_mode = 0
+offset_left = 232.0
+offset_top = 376.0
+offset_right = 284.0
+offset_bottom = 428.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="RokaEkspresi" type="AnimatedSprite2D" parent="." unique_id=1813339800]
+position = Vector2(890, 315)
+scale = Vector2(0.45, 0.45)

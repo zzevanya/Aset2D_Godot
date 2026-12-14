@@ -15,3 +15,12 @@ layout_mode = 2
 
 [node name="Nyawa3" type="TextureRect" parent="Nyawa" unique_id=570187148]
 layout_mode = 2
+
+[node name="Koin" type="HBoxContainer" parent="."]
+
+[node name="LabelKoin" type="Label" parent="Koin"]
+layout_mode = 2
+text = "0"
+
+[node name="IkonKoin" type="TextureRect" parent="Koin"]
+layout_mode = 2
