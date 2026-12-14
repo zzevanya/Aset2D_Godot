@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dc2fjneqcnnea"
-path="res://.godot/imported/SpriteSheet_Roka_TampakBelakang_Walk.png-c6c8075da4924405d199f9287dc6b45a.ctex"
+uid="uid://buvh41jsrk400"
+path="res://.godot/imported/roka_idle_depan.png-e3a549e5114375eb34c1fa618a2d2527.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://SpriteSheet_Roka_TampakBelakang_Walk.png"
-dest_files=["res://.godot/imported/SpriteSheet_Roka_TampakBelakang_Walk.png-c6c8075da4924405d199f9287dc6b45a.ctex"]
+source_file="res://roka_idle_depan.png"
+dest_files=["res://.godot/imported/roka_idle_depan.png-e3a549e5114375eb34c1fa618a2d2527.ctex"]
 
 [params]
 
