@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://df6jnutovgkpj"]
 
 [ext_resource type="Script" uid="uid://dyesfx1tprgg6" path="res://main_menu.gd" id="1_dy7ct"]
+[ext_resource type="Texture2D" uid="uid://2am7hh5imbrn" path="res://aset/Props_PopUp_Kuis_VarianA.png" id="2_0k4wn"]
 [ext_resource type="Texture2D" uid="uid://b6kiyagndqcrp" path="res://menu/assets/background.jpg" id="2_0o4t1"]
 [ext_resource type="Texture2D" uid="uid://b4bkjwn5mn2lw" path="res://menu/assets/maskot.png" id="3_0k4wn"]
 [ext_resource type="Texture2D" uid="uid://b67irajmroydl" path="res://menu/assets/logo.png" id="4_j5v2v"]
@@ -14,6 +15,7 @@
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_dy7ct")
+gambar_gulungan = ExtResource("2_0k4wn")
 
 [node name="Background" type="TextureRect" parent="." unique_id=1582813761]
 layout_mode = 0
