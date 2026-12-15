@@ -40,6 +40,7 @@ func _ready() -> void:
 
 	for tombol in [btn_mulai, btn_petunjuk, btn_pengaturan, btn_keluar]:
 		_beri_efek_hover(tombol)
+		_animasi_logo()
 
 
 func _beri_efek_hover(tombol: BaseButton) -> void:
@@ -217,3 +218,11 @@ func _tutup_petunjuk() -> void:
 	tween.tween_property(popup_petunjuk, "modulate:a", 0.0, 0.2)
 	tween.tween_property(kertas_petunjuk, "scale", Vector2(0.3, 0.3), 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
 	tween.chain().tween_callback(popup_petunjuk.hide)
+
+func _animasi_logo() -> void:
+	var logo: Control = $Logo
+	logo.pivot_offset = logo.size / 2  # membesar dari tengah
+
+	var tween := create_tween().set_loops()
+	tween.tween_property(logo, "scale", Vector2(1.06, 1.06), 1.0).set_trans(Tween.TRANS_SINE)
+	tween.tween_property(logo, "scale", Vector2.ONE, 1.0).set_trans(Tween.TRANS_SINE)
